@@ -37,7 +37,7 @@
   --pad:clamp(14px,3vw,40px);--gap:clamp(10px,1.2vw,16px);--r:clamp(20px,2vw,28px);--ease:cubic-bezier(.2,.75,.15,1)}
 .i18n-wait body{visibility:hidden}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
 p,figure,dl,dd{margin:0}
@@ -82,10 +82,12 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .btn-ghost:hover i{transform:translateY(3px)}
 .down svg{rotate:90deg}
 
-/* Navigasi: logo dan pilihan bahasa saja */
-.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);transition:box-shadow .3s}
-.nav.up{box-shadow:0 1px 0 var(--line),0 12px 30px -22px rgba(40,22,12,.3)}
-.nav-in{max-width:1320px;margin:0 auto;padding:12px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:16px}
+/* Navigasi: pil kaca yang melayang, ujungnya membulat, lebarnya sejajar dengan kotak-kotak di bawahnya.
+   Hanya logo dan pilihan bahasa. Area di luar pil tidak menghalangi klik. */
+.nav{position:sticky;top:0;z-index:50;padding:12px var(--pad) 0;pointer-events:none}
+.nav-in{pointer-events:auto;max-width:calc(1320px - 2 * var(--pad));margin:0 auto;padding:8px 8px 8px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-radius:999px;
+  background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(237,229,224,.95);box-shadow:0 6px 20px -16px rgba(40,22,12,.3);transition:box-shadow .3s,background .3s}
+.nav.up .nav-in{background:rgba(255,255,255,.96);box-shadow:0 16px 36px -16px rgba(40,22,12,.38)}
 .logo img{height:30px;width:auto}
 .lang{display:inline-flex;flex:none;padding:3px;border-radius:999px;background:#f3eeeb}
 .lang button{min-width:42px;height:36px;padding:0 10px;border:0;border-radius:999px;background:none;font:700 14px/1 Inter,system-ui,sans-serif;color:var(--mute);cursor:pointer;transition:background .3s,color .3s}
@@ -95,7 +97,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 /* Kerangka bento */
 .wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
 .sec{padding-top:clamp(72px,8vw,120px)}
-.sec.first{padding-top:clamp(4px,.8vw,10px)}
+.sec.first{padding-top:clamp(10px,1.2vw,16px)}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 40px;margin-bottom:clamp(20px,2.4vw,32px)}
 .head h2{font-size:clamp(30px,3.6vw,52px);max-width:19ch}
 .head .sub{margin-top:12px;color:var(--mute);font-size:clamp(16px,1.3vw,18px)}
@@ -127,7 +129,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 }
 
 /* 1. Hero */
-.hero{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(26px,3.6vw,52px)}
+.hero{display:block;padding:clamp(26px,3.6vw,52px)}
+.hero .copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;height:100%;width:54%;container-type:inline-size}
 .hero h1{font-size:clamp(24px,10.8cqi,84px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
 .hero h1 .ln{display:block}
 .hero h1 .ln>span{display:block;width:fit-content;filter:drop-shadow(0 2px 3px rgba(110,12,0,.5)) drop-shadow(0 0 16px rgba(110,12,0,.3))}
@@ -154,15 +157,46 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .num .k{display:block;margin-top:10px;font-size:17px;font-weight:700}
 .num .note{margin-top:4px}
 .num .bi{position:absolute;right:clamp(16px,1.8vw,24px);top:clamp(16px,1.8vw,24px);border-radius:50%}
-.plats{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-.cluster{display:flex;flex-wrap:wrap;gap:8px}
-.cluster .dot{--d:clamp(36px,28cqi,48px)}
-.plats .pt{text-wrap:balance;font-size:clamp(16px,13cqi,21px);font-weight:800;letter-spacing:-.02em;line-height:1.12;text-shadow:var(--tsh)}
 @media (prefers-reduced-motion:no-preference){
   .js .t:not(.in) .toast{opacity:0;translate:0 14px;scale:.94}
   .toast{transition:opacity .5s var(--ease) .75s,translate .6s var(--ease) .75s,scale .6s var(--ease) .75s}
-  .live .cluster .dot{animation:bob 3.4s ease-in-out infinite;animation-delay:calc(var(--n,0) * -.7s)}
 }
+
+
+/* Orbit 3D: ikon Skala+ di tengah, 5 logo platform berputar mengelilinginya.
+   Cincinnya dimiringkan 68 derajat lalu diputar; tiap logo diputar balik supaya selalu menghadap ke depan,
+   jadi logo di depan tampak lebih besar dan lewat di depan ikon, logo di belakang mengecil dan lewat di belakangnya. */
+.orb{position:absolute;right:3%;top:50%;width:min(560px,44%);aspect-ratio:1.5;translate:0 -50%;perspective:1100px;--R:clamp(150px,14vw,205px);--cs:66px;--ks:118px}
+.ring3d{position:absolute;left:50%;top:58%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(68deg) rotateZ(0deg)}
+.track{position:absolute;left:0;top:0;width:calc(var(--R) * 2);height:calc(var(--R) * 2);margin:calc(var(--R) * -1) 0 0 calc(var(--R) * -1);border-radius:50%;border:2px dashed rgba(255,255,255,.62)}
+.track.t2{width:calc(var(--R) * 1.4);height:calc(var(--R) * 1.4);margin:calc(var(--R) * -.7) 0 0 calc(var(--R) * -.7);border-color:rgba(255,255,255,.34)}
+/* Tiap bagian yang berputar punya kotak luar transparan yang lebih besar, supaya bayangannya tidak terpotong di kiri/atas. */
+.ring3d .core{position:absolute;left:calc(var(--ks) * -.8);top:calc(var(--ks) * -.8);width:calc(var(--ks) * 1.6);height:calc(var(--ks) * 1.6);display:grid;place-items:center;
+  transform:rotateZ(0deg) rotateX(-68deg) translateY(-46px)}
+.ring3d .face{display:grid;place-items:center;width:var(--ks);height:var(--ks);border-radius:30%;background:var(--grad);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 0 0 6px rgba(255,255,255,.92),0 3px 0 6px #e9cfc4,0 7px 0 6px #d4b0a1,0 30px 40px -18px rgba(90,10,0,.7)}
+.ring3d .face .pl{--s:54%}
+.ring3d .coin{position:absolute;left:calc(var(--cs) * -.85);top:calc(var(--cs) * -.85);width:calc(var(--cs) * 1.7);height:calc(var(--cs) * 1.7);display:grid;place-items:center;
+  transform:rotateZ(var(--a)) translateX(var(--R)) rotateZ(calc(var(--a) * -1)) rotateZ(0deg) rotateX(-68deg) translateY(-24px)}
+.ring3d .cf{display:grid;place-items:center;width:var(--cs);height:var(--cs);border-radius:50%;background:#fff;box-shadow:0 3px 0 #ecd6cc,0 6px 0 #d8b6a8,0 22px 24px -14px rgba(90,10,0,.65)}
+.ring3d .cf .pl{--s:55%}
+@media (prefers-reduced-motion:no-preference){
+  .ring3d{animation:orbit 16s linear infinite paused}
+  .ring3d .core{animation:faceCore 16s linear infinite paused}
+  .ring3d .coin{animation:faceCoin 16s linear infinite paused}
+  .live .ring3d,.live .ring3d .core,.live .ring3d .coin{animation-play-state:running}
+}
+@keyframes orbit{to{transform:rotateX(68deg) rotateZ(360deg)}}
+@keyframes faceCore{to{transform:rotateZ(-360deg) rotateX(-68deg) translateY(-46px)}}
+@keyframes faceCoin{to{transform:rotateZ(var(--a)) translateX(var(--R)) rotateZ(calc(var(--a) * -1)) rotateZ(-360deg) rotateX(-68deg) translateY(-24px)}}
+/* Kartu posting kecil di bawah hero */
+.postt{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.postt .pp{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line),0 16px 30px -24px rgba(90,30,10,.55)}
+.postt .ph{flex:none;width:64px;height:64px;border-radius:12px;background:#e8d6cb var(--post) 58% 30%/cover}
+.postt .pp b{display:block;font-size:15px;line-height:1.25;margin-bottom:6px}
+.postt .pbm{position:static;align-self:flex-end}
+.postt .ptiles{position:static}
+.postt .ptiles span{width:clamp(40px,15cqi,54px)}
 
 /* 2. Masalah */
 .phone-t{padding:0}
@@ -236,12 +270,14 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 }
 
 /* 3. Akar masalah + video */
-.re-txt{display:flex;flex-direction:column;align-items:flex-start}
-.re-txt h2{font-size:clamp(28px,8cqi,46px);line-height:1.04;text-shadow:var(--tsh)}
-.re-txt p{margin-top:16px;font-size:clamp(16px,1.35vw,19px);font-weight:600;line-height:1.45;max-width:32ch}
-.re-txt .btn{margin-top:auto}
-.re-txt .gapper{flex:1;min-height:26px}
-.re-vid{padding:0;aspect-ratio:16/9;background:var(--wave) 50% 30%/cover,#e8401a;border-color:transparent}
+.re-txt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end;gap:26px 56px;padding:clamp(30px,4.4vw,64px)}
+.re-txt h2{font-size:clamp(30px,5.2cqi,64px);line-height:1.02;text-shadow:var(--tsh)}
+.re-side{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.re-side p{font-size:clamp(16px,1.4vw,20px);font-weight:600;line-height:1.45;max-width:32ch}
+.vid-sec .head{justify-content:center;text-align:center}
+.vid-sec .head h2{max-width:none}
+.vid-sec .cta-row{justify-content:center;text-align:center}
+.re-vid{max-width:1040px;margin:0 auto;padding:0;aspect-ratio:16/9;background:var(--wave) 50% 30%/cover,#e8401a;border-color:transparent}
 .yt{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:var(--wave) 50% 30%/cover,#e8401a;color:var(--ink)}
 .yt img{width:100%;height:100%;object-fit:cover}
 .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 18px 40px -12px rgba(60,10,0,.5);transition:transform .3s var(--ease)}
@@ -385,6 +421,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .perday .big{--bf:8cqi;--bmax:64px;text-shadow:var(--tsh)}
 .pd-copy{flex:1 1 320px}
 .pd-copy p{font-size:clamp(17px,1.45vw,20px);font-weight:650;line-height:1.35}
+.pd-copy .pd-lead{margin-bottom:4px;font-size:clamp(20px,1.9vw,26px);font-weight:800;letter-spacing:-.02em}
+#bukti .head h2{max-width:28ch}
+.row-h{margin:0 0 14px;font-size:clamp(18px,1.5vw,21px);font-weight:750;letter-spacing:-.02em;color:var(--ink2)}
 .pd-copy small{display:block;margin-top:6px;font-size:14px;line-height:1.4}
 
 /* 7. Fitur */
@@ -392,6 +431,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .fx{position:relative;flex:1;min-height:200px}
 .gain{display:flex;align-items:flex-start;gap:8px;margin-top:8px;font-size:15px;font-weight:650;line-height:1.4;color:var(--o-ink)}
 .gain svg{width:18px;height:18px;margin-top:1px;stroke-width:2.6}
+@media (min-width:1101px){.ft.fr .fx{flex:0 0 232px}}
 .soon{display:inline-block;margin-left:10px;padding:4px 10px;border-radius:999px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:0;vertical-align:3px}
 .tag{display:table;margin-bottom:4px;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;line-height:1.5;white-space:nowrap}
 .tag i{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:currentColor;vertical-align:1px}
@@ -471,9 +511,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 /* 7b. MCP */
 .mcp-copy{display:flex;flex-direction:column;align-items:flex-start}
-.mcp-copy h2{font-size:clamp(28px,7.4cqi,44px)}
+.t.mcp-copy h3{font-size:clamp(24px,6.6cqi,40px);font-weight:800;letter-spacing:-.035em;line-height:1.05}
 .mcp-copy p{margin-top:14px;color:#e9dfda;font-size:clamp(16px,1.3vw,18px);line-height:1.5}
 .mcp-copy .note{margin-top:10px;color:#b9aca5}
+.no{display:inline-block;margin-bottom:10px;padding:4px 10px;border-radius:999px;background:#fff1ea;color:var(--o-ink);font-size:13px;font-weight:800;letter-spacing:.02em}
+.t-ink .no{background:rgba(255,255,255,.12);color:var(--peach)}
 .mcp-copy .cta-row{margin-top:auto;padding-top:22px}
 .mcp-copy .cta-row p{margin:0;color:#cfc3bd;font-size:15px}
 .mf{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr);align-items:center;height:100%}
@@ -511,6 +553,27 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .offer .logos-row{display:flex;gap:6px}
 .offer .logos-row .dot{--d:40px}
 .offer .btn{margin-top:auto}
+.offer .urg{font-size:clamp(16px,1.35vw,19px);font-weight:650;line-height:1.45;max-width:40ch}
+.get{display:flex;flex-direction:column;justify-content:center}
+.get h3{margin-bottom:16px}
+.chk2{display:grid;gap:13px}
+.chk2 li{display:flex;align-items:flex-start;gap:12px;font-size:15.5px;font-weight:600;line-height:1.4;color:var(--ink2)}
+.chk2 .ck{width:24px;height:24px;background:#fff1ea;color:var(--o-ink)}
+.chk2 .ck svg{width:13px;height:13px}
+.proof{display:flex;flex-direction:column;justify-content:center;gap:8px}
+.proof .big{color:#fff;--bf:20cqi;--bmax:72px}
+.proof p{color:#e9dfda;font-size:16px;line-height:1.45;max-width:36ch}
+.plans-head{margin-top:clamp(40px,5vw,64px)}
+.plans-head .h2{font-size:clamp(28px,3.2vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.04;max-width:19ch}
+.upsell{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px 18px 12px 12px;border-radius:18px;background:var(--cream);border:1px solid #f6e6dd;font-weight:650;font-size:15.5px;color:var(--ink2);width:fit-content;max-width:100%}
+.upsell .bi{width:38px;height:38px;border-radius:12px}
+.countdown{margin-top:24px}
+.countdown[hidden]{display:none}
+.cd-label{font-weight:700;font-size:15px;text-shadow:var(--tsb)}
+.cd{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.cd span{display:grid;justify-items:center;min-width:76px;padding:10px 8px 8px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 3px 0 #f0d8cd,0 6px 0 #d3ad9d,0 18px 26px -16px rgba(110,12,0,.5)}
+.cd b{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--o-ink);font-variant-numeric:tabular-nums}
+.cd small{margin-top:4px;font-size:12px;font-weight:700;color:var(--mute)}
 .terms dl{display:grid;margin-top:14px}
 .terms dl>div{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .terms dt{color:var(--mute);font-size:14.5px;line-height:1.4}
@@ -614,7 +677,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 /* 11. FAQ */
 .faq-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:start}
-.t.faq-head{position:sticky;top:88px}
+.t.faq-head{position:sticky;top:96px}
 .faq-head h2{font-size:clamp(28px,8cqi,44px)}
 .faq-head>p{margin-top:14px;color:var(--mute);line-height:1.5}
 .faq-head>p a{color:var(--o-ink);font-weight:650}
@@ -633,6 +696,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .close h2{font-size:clamp(32px,6.4cqi,64px);max-width:13ch;text-shadow:var(--tsh)}
 .close p{margin-top:16px;max-width:44ch;font-size:clamp(16px,1.3vw,19px);font-weight:600;line-height:1.5;text-shadow:var(--tsb)}
 .close .btn{margin-top:28px}
+.close .countdown+.btn{margin-top:26px}
 .orbit{position:relative;justify-self:center;width:min(360px,100%);aspect-ratio:1}
 .orbit .core{position:absolute;left:50%;top:50%;width:100px;height:100px;margin:-50px;border-radius:30px;background:var(--grad);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(255,255,255,.28),0 26px 50px -20px rgba(110,12,0,.7)}
 .orbit .core .pl{--s:56px}
@@ -680,32 +744,39 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 /* Gambar oranye per kotak: bagian merah tuanya diletakkan di bawah tulisan putih.
    Tidak ada lapisan gelap; yang diatur hanya ukuran dan posisi gambar (paling besar 1,5x ukuran penuh). */
-.hero{--bs:243% auto;--bp:65% 0%}.plats{--bs:440% auto;--bp:70% 5%}.re-txt{--bs:216% auto;--bp:60% 0%}.new{--bs:175% auto;--bp:80% 5%}
-.perday{--bs:153% auto;--bp:65% 0%}.offer{--bs:232% auto;--bp:65% 0%}.best{--bs:462% auto;--bp:70% 0%}.close{--bs:153% auto;--bp:100% 50%}
+.hero{--bs:153% auto;--bp:95% 0%}.re-txt{--bs:153% auto;--bp:35% 15%}.new{--bs:175% auto;--bp:80% 5%}
+.perday{--bs:153% auto;--bp:65% 0%}.offer{--bs:175% auto;--bp:90% 0%}.best{--bs:462% auto;--bp:70% 0%}.close{--bs:153% auto;--bp:100% 50%}
 @media (max-width:1100px){
-  .hero{--bs:306% auto;--bp:55% 0%}.plats{--bs:153% auto;--bp:100% 0%}.re-txt{--bs:202% auto;--bp:75% 0%}.new{--bs:568% auto;--bp:55% 5%}
-  .perday{--bs:212% auto;--bp:80% 0%}.offer{--bs:366% auto;--bp:65% 0%}.best{--bs:443% auto;--bp:70% 0%}.close{--bs:513% auto;--bp:55% 0%}
+  .hero{--bs:451% auto;--bp:55% 0%}.re-txt{--bs:271% auto;--bp:75% 0%}.new{--bs:568% auto;--bp:55% 5%}
+  .perday{--bs:212% auto;--bp:80% 0%}.offer{--bs:312% auto;--bp:65% 0%}.best{--bs:443% auto;--bp:70% 0%}.close{--bs:513% auto;--bp:55% 0%}
 }
 
 /* Tablet dan HP: dua kolom, kotak besar selebar layar */
 @media (max-width:1100px){
+  .hero .copy{width:auto;height:auto}
+  .orb{position:relative;right:auto;top:auto;translate:none;width:100%;max-width:560px;margin:18px auto -14px;--R:clamp(112px,31vw,190px);--cs:clamp(46px,12vw,62px);--ks:clamp(70px,18.5vw,108px)}
   .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
   .bento>.t{grid-column:span var(--m,2);min-height:var(--mh,0)}
   .dash{aspect-ratio:16/9}
   .re-vid{aspect-ratio:16/9}
   .fd-photo{aspect-ratio:4/4.6}
   .faq-wrap{grid-template-columns:1fr}
+  .re-txt{grid-template-columns:1fr}
   .t.faq-head{position:relative;top:auto}
 }
 @media (max-width:700px){
+  .nav{padding-top:8px}
+  .nav-in{padding:6px 6px 6px 16px}
+  .logo img{height:26px}
+  .lang button{min-width:38px;height:34px;padding:0 8px}
   .hero{padding:26px 22px}
   .num{min-height:196px}
   .num .big{--bf:16cqi;--bmax:58px}
-  .plats{min-height:150px}
-  .plats .pt{font-size:20px}
-  .cluster{flex-wrap:nowrap;gap:6px}
-  .cluster .dot{--d:44px}
   .yt-cap{display:none}
+  .play{width:62px;height:62px;margin:-31px 0 0 -31px}
+  .play svg{width:24px;height:24px;margin-left:3px}
+  .yt-link{right:12px;bottom:12px;padding:7px 12px;font-size:13px;gap:6px}
+  .yt-link .pl{--s:17px}
   .phone{width:min(280px,82%)}
   .flow{grid-template-columns:1fr;justify-items:center;gap:12px}
   .flow .wires{display:none}
@@ -721,6 +792,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
   .wire i{left:-3px;top:0}
   .live .wire i{animation-name:wdotv}
   .terms dl>div{grid-template-columns:1fr;gap:2px}
+  .cd span{min-width:64px}
+  .cd b{font-size:26px}
   .d3{grid-template-columns:1fr;gap:12px}
   .trk7{display:none}
   .close{grid-template-columns:1fr}
@@ -732,7 +805,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
   .billing button{flex:auto;justify-content:center;gap:8px;padding:0 10px;font-size:15px}
   .billing .save{font-size:12px;padding:4px 8px}
 }
-@media (max-width:360px){.btn{padding:0 20px 0 62px;font-size:18.7px}}
+@media (max-width:360px){.btn{padding:0 20px 0 62px;font-size:18.7px}
+  .play{width:54px;height:54px;margin:-27px 0 0 -27px}
+  .play svg{width:21px;height:21px}
+  .yt-link{right:10px;bottom:10px;padding:6px 10px;font-size:12px}
+  .yt-link .pl{--s:15px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -780,34 +857,42 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <!-- 1. Hook: judul besar, dasbor asli, jam hemat, lima platform -->
 <section class="sec first" id="top">
   <div class="wrap">
-    <div class="bento" style="--row:124px">
-      <div class="t t-or hero grain anim" style="--c:1/8;--rw:1/5;--i:0">
-        <h1 data-no-i18n><span class="ln"><span>New way to</span></span> <span class="ln"><span>accelerate your</span></span> <span class="ln"><span>social growth</span></span></h1>
-        <p class="lead tx">Posting ke semua akun media sosialmu cukup dengan 1 klik.</p>
-        <div class="hero-cta">
+    <div class="bento" style="--row:110px">
+      <div class="t t-or hero grain anim loop" style="--c:1/13;--rw:1/5;--i:0">
+        <div class="copy">
+          <h1 data-no-i18n><span class="ln"><span>New way to</span></span> <span class="ln"><span>accelerate your</span></span> <span class="ln"><span>social growth</span></span></h1>
+          <p class="lead tx">Posting ke semua akun media sosialmu cukup dengan 1 klik.</p>
+          <div class="hero-cta">
           <a class="btn btn-w" href="https://skalapl.us/login" data-link="trial"><i><svg><use href="#i-arrow"/></svg></i>Coba gratis 7 hari</a>
           <a class="btn btn-ghost down" href="#video"><i><svg><use href="#i-arrow"/></svg></i>Lihat cara kerjanya</a>
         </div>
+        </div>
+        <div class="orb" aria-hidden="true">
+          <div class="ring3d">
+            <span class="track"></span><span class="track t2"></span>
+            <span class="core"><span class="face"><i class="pl lg-skala"></i></span></span>
+            <span class="coin" style="--a:90deg"><span class="cf"><i class="pl lg-instagram"></i></span></span>
+            <span class="coin" style="--a:162deg"><span class="cf"><i class="pl lg-tiktok"></i></span></span>
+            <span class="coin" style="--a:234deg"><span class="cf"><i class="pl lg-youtube"></i></span></span>
+            <span class="coin" style="--a:306deg"><span class="cf"><i class="pl lg-facebook"></i></span></span>
+            <span class="coin" style="--a:18deg"><span class="cf"><i class="pl lg-threads"></i></span></span>
+          </div>
+        </div>
       </div>
-      <figure class="t dash anim tilt" style="--c:8/13;--rw:1/3;--i:1">
+      <figure class="t dash anim tilt" style="--c:1/6;--rw:5/7;--i:1">
         <img src="data:image/webp;base64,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" width="1650" height="694" alt="Halaman Planning di Skala+: kalender mingguan berisi posting berstatus draft, siap tayang, gagal, dan sebagian terkirim" decoding="async">
         <span class="toast"><i><svg class="i"><use href="#i-check"/></svg></i>5 posting siap tayang</span>
       </figure>
-      <div class="t num anim" style="--c:8/11;--rw:3/5;--m:2;--i:2">
+      <div class="t num anim" style="--c:6/9;--rw:5/7;--m:2;--i:2">
         <span class="bi" aria-hidden="true"><svg class="i"><use href="#i-clock"/></svg></span>
         <b class="big">±19 jam</b>
         <span class="k">hemat per bulan</span>
         <p class="note">Lebih dari 2 hari kerja, untuk tiap brand.</p>
       </div>
-      <div class="t t-or plats anim loop" style="--c:11/13;--rw:3/5;--m:2;--i:3">
-        <ul class="cluster" aria-label="Platform yang didukung">
-          <li class="dot" style="--n:0"><i class="pl lg-instagram"></i><span class="vh">Instagram</span></li>
-          <li class="dot" style="--n:1"><i class="pl lg-tiktok"></i><span class="vh">TikTok</span></li>
-          <li class="dot" style="--n:2"><i class="pl lg-youtube"></i><span class="vh">YouTube</span></li>
-          <li class="dot" style="--n:3"><i class="pl lg-facebook"></i><span class="vh">Facebook</span></li>
-          <li class="dot" style="--n:4"><i class="pl lg-threads"></i><span class="vh">Threads</span></li>
-        </ul>
-        <b class="pt">5 platform, 1 dasbor</b>
+      <div class="t t-cream postt anim tilt" style="--c:9/13;--rw:5/7;--i:3">
+        <div class="pp" aria-hidden="true"><span class="ph"></span><div><b>Tips styling 3 langkah</b><span class="tag g"><i></i>Siap tayang</span></div></div>
+        <span class="pbm" aria-hidden="true">Publish<svg class="i"><use href="#i-send"/></svg></span>
+        <div class="ptiles" aria-label="Platform yang didukung"><span style="--n:0"><i class="pl lg-instagram"></i><em><svg class="i"><use href="#i-check"/></svg></em></span><span style="--n:1"><i class="pl lg-tiktok"></i><em><svg class="i"><use href="#i-check"/></svg></em></span><span style="--n:2"><i class="pl lg-youtube"></i><em><svg class="i"><use href="#i-check"/></svg></em></span><span style="--n:3"><i class="pl lg-facebook"></i><em><svg class="i"><use href="#i-check"/></svg></em></span><span style="--n:4"><i class="pl lg-threads"></i><em><svg class="i"><use href="#i-check"/></svg></em></span></div>
       </div>
     </div>
   </div>
@@ -879,25 +964,35 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
   </div>
 </section>
 
-<!-- 3. Akar masalah dan video cara kerja -->
+<!-- 3. Reframe: yang salah alurnya, bukan kamu -->
 <section class="sec" id="alur">
   <div class="wrap">
-    <div class="bento">
-      <div class="t t-or re-txt grain anim" style="--c:1/6;--rw:1/2;--i:0">
-        <h2>Bukan kamu yang kurang rajin. Alurnya yang bikin capek.</h2>
+    <div class="t t-or re-txt grain anim" style="--i:0">
+      <h2>Bukan kamu yang kurang rajin. Alurnya yang bikin capek.</h2>
+      <div class="re-side">
         <p class="tx">Masalahnya ada di alur kerja yang tercecer, dan alur kerja bisa diganti.</p>
-        <span class="gapper"></span>
         <a class="btn btn-w" href="https://skalapl.us/login" data-link="trial"><i><svg><use href="#i-arrow"/></svg></i>Coba gratis 7 hari</a>
-      </div>
-      <div class="t re-vid anim" id="video" style="--c:6/13;--rw:1/2;--i:1">
-        <button class="yt" type="button" data-yt="tp-XKZ7NWRY" aria-label="Putar video: cara kerja Skala+"><img src="https://i.ytimg.com/vi/tp-XKZ7NWRY/maxresdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="yt-cap">Cara kerja Skala+</span></button>
-        <a class="yt-link" href="https://www.youtube.com/watch?v=tp-XKZ7NWRY" target="_blank" rel="noopener"><i class="pl lg-youtube"></i>Tonton di YouTube</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 4. Cara lama vs cara Skala+ -->
+<!-- 4. Video cara kerja -->
+<section class="sec vid-sec" id="video">
+  <div class="wrap">
+    <div class="head"><h2>Lihat langsung cara kerjanya.</h2></div>
+    <div class="t re-vid anim" style="--i:0">
+      <button class="yt" type="button" data-yt="tp-XKZ7NWRY" aria-label="Putar video: cara kerja Skala+"><img src="https://i.ytimg.com/vi/tp-XKZ7NWRY/maxresdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="yt-cap">Cara kerja Skala+</span></button>
+      <a class="yt-link" href="https://www.youtube.com/watch?v=tp-XKZ7NWRY" target="_blank" rel="noopener"><i class="pl lg-youtube"></i>Tonton di YouTube</a>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-o" href="https://skalapl.us/login" data-link="trial"><i><svg><use href="#i-arrow"/></svg></i>Coba gratis 7 hari</a>
+      <p>Satu upload, tayang di semua platformmu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Cara lama vs cara Skala+ -->
 <section class="sec" id="cara">
   <div class="wrap">
     <div class="head"><h2>Cara lama vs cara Skala+.</h2></div>
@@ -957,7 +1052,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
   </div>
 </section>
 
-<!-- 5. Founder -->
+<!-- 6. Founder -->
 <section class="sec" id="tim" aria-labelledby="founder-judul">
   <div class="wrap">
     <div class="head"><h2 id="founder-judul">Dibuat oleh kreator yang memakainya sendiri.</h2></div>
@@ -1008,17 +1103,18 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
   </div>
 </section>
 
-<!-- 6. Bukti -->
+<!-- 7. Jembatan dan bukti -->
 <section class="sec" id="bukti" aria-labelledby="bukti-judul">
   <div class="wrap">
-    <div class="head"><div><h2 id="bukti-judul">Angka komunitas Seefluencer</h2><p class="sub">Dibuat oleh tim di balik komunitas Seefluencer.</p></div></div>
+    <div class="head"><div><h2 id="bukti-judul">Alat yang Samuel pakai untuk kontennya sendiri, sekarang bisa kamu pakai juga.</h2><p class="sub">Dibuat oleh tim di balik komunitas Seefluencer.</p></div></div>
+    <h3 class="row-h">Angka komunitas Seefluencer</h3>
     <div class="bento">
       <div class="t st anim" style="--c:1/5;--rw:1/2;--i:0"><span class="bi" aria-hidden="true"><svg class="i"><use href="#i-cap"/></svg></span><div><b class="big">1.500+</b><span class="k">alumni</span></div></div>
       <div class="t st anim" style="--c:5/9;--rw:1/2;--i:1"><span class="bi" aria-hidden="true"><svg class="i"><use href="#i-heart"/></svg></span><div><b class="big">30 juta+</b><span class="k">followers terkumpul</span></div></div>
       <div class="t st anim" style="--c:9/13;--rw:1/2;--i:2"><span class="bi" aria-hidden="true"><svg class="i"><use href="#i-eye"/></svg></span><div><b class="big">15 miliar+</b><span class="k">views dihasilkan</span></div></div>
       <div class="t t-or perday grain anim" style="--c:1/13;--rw:2/3;--i:3">
         <b class="big">±Rp10rb/hari</b>
-        <div class="pd-copy"><p class="tx">Kelola semua platform dari satu tempat, mulai sekitar Rp10 ribu per hari.</p><small class="tx">Paket Creator Rp299.999 per bulan, ditagih tahunan, belum termasuk PPN 11%.</small></div>
+        <div class="pd-copy"><p class="pd-lead txh">Kamu tidak perlu tim besar dulu.</p><p class="tx">Kelola semua platform dari satu tempat, mulai sekitar Rp10 ribu per hari.</p><small class="tx">Paket Creator Rp299.999 per bulan, ditagih tahunan, belum termasuk PPN 11%.</small></div>
         <a class="btn btn-w" href="https://skalapl.us/login" data-link="trial"><i><svg><use href="#i-arrow"/></svg></i>Coba gratis 7 hari</a>
       </div>
     </div>
@@ -1026,7 +1122,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
   </div>
 </section>
 
-<!-- 7. Fitur -->
+<!-- 8. Yang kamu dapat: fitur bernomor -->
 <section class="sec" id="fitur">
   <div class="wrap">
     <div class="head"><h2>Yang biasanya bikin repot,<br> sekarang beres.</h2></div>
@@ -1046,7 +1142,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
           <div class="fcard"><b>Tips styling 3 langkah</b><span class="tag o"><i></i>Terjadwal</span></div>
           <div class="ptime"><svg class="i"><use href="#i-clock"/></svg>10.00</div>
         </div>
-        <div><h3>Semua konten di satu kalender.</h3><p class="gain"><svg class="i"><use href="#i-check"/></svg>Tidak ada lagi konten yang lupa tayang.</p></div>
+        <div><span class="no">01</span><h3>Semua konten di satu kalender.</h3><p class="gain"><svg class="i"><use href="#i-check"/></svg>Tidak ada lagi konten yang lupa tayang.</p></div>
       </article>
       <article class="t ft anim tilt" style="--c:8/13;--rw:1/4;--mh:380px;--i:1">
         <div class="fx" aria-hidden="true">
@@ -1054,9 +1150,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
           <div class="sc s1" style="--n:0"><span class="lbl"><i><svg class="i"><use href="#i-users"/></svg></i>Pengikut</span><div class="val"><span class="v">18,4K</span><span class="dl">+28%</span></div></div>
           <div class="sc s2" style="--n:1"><span class="lbl"><i><svg class="i"><use href="#i-eye"/></svg></i>Penonton</span><div class="val"><span class="v">124,8K</span><span class="dl">+12%</span></div></div>
         </div>
-        <div><h3>Tahu konten mana yang berhasil.</h3><p class="gain"><svg class="i"><use href="#i-check"/></svg>Keputusan konten berdasarkan data, bukan tebakan.</p></div>
+        <div><span class="no">02</span><h3>Tahu konten mana yang berhasil.</h3><p class="gain"><svg class="i"><use href="#i-check"/></svg>Keputusan konten berdasarkan data, bukan tebakan.</p></div>
       </article>
-      <article class="t ft anim tilt" style="--c:1/5;--rw:4/7;--mh:380px;--i:2">
+      <article class="t ft fr anim tilt" style="--c:1/5;--rw:4/7;--mh:380px;--i:2">
         <div class="fx" aria-hidden="true">
           <div class="pcard"><span class="thumb"></span><div><b>Tips styling 3 langkah</b><span class="tag g"><i></i>Siap tayang</span></div></div>
           <span class="pbm">Publish<svg class="i"><use href="#i-send"/></svg></span>
@@ -1068,17 +1164,17 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
             <span style="--n:4"><i class="pl lg-threads"></i><em><svg class="i"><use href="#i-check"/></svg></em></span>
           </div>
         </div>
-        <div><h3>Publish sekali klik.</h3><p class="gain"><svg class="i"><use href="#i-check"/></svg>±50 menit per konten jadi ±3 menit.</p></div>
+        <div><span class="no">03</span><h3>Publish sekali klik.</h3><p class="gain"><svg class="i"><use href="#i-check"/></svg>±50 menit per konten jadi ±3 menit.</p></div>
       </article>
-      <article class="t ft anim tilt" style="--c:5/9;--rw:4/7;--mh:380px;--i:3">
+      <article class="t ft fr anim tilt" style="--c:5/9;--rw:4/7;--mh:380px;--i:3">
         <div class="fx inb" aria-hidden="true">
           <div class="msg" style="--n:0"><span class="av" style="--bg:#ffd9c9;--fg:#c2340c">R</span><div><span class="nm">Rina<i class="pl lg-instagram"></i></span><span class="tm">2 menit lalu</span><span class="tx2">Kak, yang ini ada warna lain?</span><span class="rp">Balas</span></div></div>
           <div class="msg" style="--n:1"><span class="av" style="--bg:#e3f5ea;--fg:#0b7a3c">S</span><div><span class="nm">Sari<i class="pl lg-tiktok"></i></span><span class="tm">12 menit lalu</span><span class="tx2">Masih ready size M?</span></div></div>
           <div class="msg old" style="--n:2"><span class="av" style="--bg:#ffe9d6;--fg:#8a4b12">A</span><div><span class="nm">Ayu<i class="pl lg-facebook"></i></span><span class="tm">1 jam lalu</span><span class="tx2">Tipsnya kepake banget, makasih!</span></div></div>
         </div>
-        <div><h3>Inbox sosial terpadu.<span class="soon">Segera hadir</span></h3><p class="gain"><svg class="i"><use href="#i-check"/></svg>Supaya pertanyaan calon pembeli tidak telat dibalas.</p></div>
+        <div><span class="no">04</span><h3>Inbox sosial terpadu.<span class="soon">Segera hadir</span></h3><p class="gain"><svg class="i"><use href="#i-check"/></svg>Supaya pertanyaan calon pembeli tidak telat dibalas.</p></div>
       </article>
-      <article class="t ft anim tilt" style="--c:9/13;--rw:4/7;--mh:380px;--i:4">
+      <article class="t ft fr anim tilt" style="--c:9/13;--rw:4/7;--mh:380px;--i:4">
         <div class="fx" aria-hidden="true">
           <div class="deck">
             <div class="pc" style="--n:5"><i class="pl lg-threads"></i><b>Threads</b><span class="ok">Terhubung</span></div>
@@ -1089,31 +1185,15 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
             <div class="pc top" style="--n:0"><span class="sk"><i class="pl lg-skala"></i></span><b class="pc-big">5/5</b><span>platform terhubung</span></div>
           </div>
         </div>
-        <div><h3>Semua akunmu, satu tumpukan rapi.</h3><p class="gain"><svg class="i"><use href="#i-check"/></svg>Tiap brand bisa menyambungkan 5 platform.</p></div>
+        <div><span class="no">05</span><h3>Semua akunmu, satu tumpukan rapi.</h3><p class="gain"><svg class="i"><use href="#i-check"/></svg>Tiap brand bisa menyambungkan 5 platform.</p></div>
       </article>
-    </div>
-    <p class="fnote">Potongan tampilan di kartu-kartu ini disederhanakan dari dasbor Skala+.</p>
-    <div class="cta-row">
-      <a class="btn btn-o" href="https://skalapl.us/login" data-link="trial"><i><svg><use href="#i-arrow"/></svg></i>Coba gratis 7 hari</a>
-      <p>Kalender, publish, dan analitik bisa langsung kamu coba.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 7b. Skala+ MCP -->
-<section class="sec" id="mcp">
-  <div class="wrap">
-    <div class="bento">
-      <div class="t t-ink mcp-copy anim" style="--c:1/6;--rw:1/4;--i:0">
-        <h2>Posting dari ChatGPT dan Claude dengan Skala+ MCP.</h2>
+      <div class="t t-ink mcp-copy anim" style="--c:1/6;--rw:7/9;--i:5">
+        <span class="no">06</span>
+        <h3>Posting dari ChatGPT dan Claude dengan Skala+ MCP.</h3>
         <p>Buat, jadwalkan, dan kelola konten langsung dari percakapan AI-mu.</p>
         <p class="note">Kamu bisa memutus koneksi akunmu kapan saja.</p>
-        <div class="cta-row">
-          <a class="btn btn-o" href="https://skalapl.us/login" data-link="trial"><i><svg><use href="#i-arrow"/></svg></i>Coba gratis 7 hari</a>
-          <p>Mulai di paket Creator, bisa upgrade kapan saja.</p>
-        </div>
       </div>
-      <div class="t t-cream mcp-flow anim loop" style="--c:6/13;--rw:1/4;--i:1">
+      <div class="t t-cream mcp-flow anim loop" style="--c:6/13;--rw:7/9;--i:6">
         <div class="mf" aria-hidden="true">
           <div class="node n-chat" style="--n:0">
             <div class="who-ai"><span><i class="pl lg-chatgpt"></i></span><span><i class="pl lg-claude"></i></span></div>
@@ -1130,25 +1210,38 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
         </div>
       </div>
     </div>
+    <p class="fnote">Potongan tampilan di kartu-kartu ini disederhanakan dari dasbor Skala+.</p>
+    <div class="cta-row">
+      <a class="btn btn-o" href="https://skalapl.us/login" data-link="trial"><i><svg><use href="#i-arrow"/></svg></i>Coba gratis 7 hari</a>
+      <p>Kalender, publish, dan analitik bisa langsung kamu coba.</p>
+    </div>
   </div>
 </section>
 
-<!-- 8. Penawaran trial -->
-<section class="sec" id="trial" aria-labelledby="offer-judul">
+<!-- 9. Penawaran dan harga (satu bagian, seperti referensi):
+     ajakan + kerugian kalau menunda, yang kamu dapat, detail trial, bukti, harga coret per paket, tambahan, WhatsApp -->
+<section class="sec" id="harga" aria-labelledby="offer-judul">
   <div class="wrap">
     <div class="bento">
-      <div class="t t-or offer grain anim" style="--c:1/8;--rw:1/5;--i:0">
+      <div class="t t-or offer grain anim" id="trial" style="--c:1/8;--rw:1/4;--i:0">
         <span class="badge-w">Gratis 7 hari</span>
         <h2 id="offer-judul">Coba Skala+ 7 hari, bayar Rp0 hari ini.</h2>
-        <ul class="chk">
-          <li><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>Semua fitur paket Creator selama 7 hari</li>
-          <li><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>Batalkan sebelum hari ke-7, tanpa biaya</li>
-          <li><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>Data tetap tersimpan walau kamu batal</li>
-        </ul>
+        <p class="urg tx">Selama alurnya masih manual, ±19 jam per brand terus hilang tiap bulan.</p>
         <div class="logos-row" aria-label="Platform yang didukung"><span class="dot"><i class="pl lg-instagram"></i><span class="vh">Instagram</span></span><span class="dot"><i class="pl lg-tiktok"></i><span class="vh">TikTok</span></span><span class="dot"><i class="pl lg-youtube"></i><span class="vh">YouTube</span></span><span class="dot"><i class="pl lg-facebook"></i><span class="vh">Facebook</span></span><span class="dot"><i class="pl lg-threads"></i><span class="vh">Threads</span></span></div>
         <a class="btn btn-w" href="https://skalapl.us/login" data-link="trial"><i><svg><use href="#i-arrow"/></svg></i>Mulai free trial 7 hari</a>
       </div>
-      <div class="t terms anim" style="--c:8/13;--rw:1/5;--i:1">
+      <div class="t get anim" style="--c:8/13;--rw:1/4;--i:1">
+        <h3>Yang kamu dapat</h3>
+        <ul class="chk2">
+          <li><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>Semua fitur paket Creator selama 7 hari</li>
+          <li><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>Kalender, publish sekali klik, dan analitik di satu dasbor</li>
+          <li><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>5 platform dalam 1 brand: Instagram, TikTok, YouTube, Facebook, Threads</li>
+          <li><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>Batalkan sebelum hari ke-7, tanpa biaya</li>
+          <li><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>Data tetap tersimpan walau kamu batal</li>
+          <li><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>Upgrade ke Business atau Agency kapan saja</li>
+        </ul>
+      </div>
+      <div class="t terms anim" style="--c:1/7;--rw:4/7;--i:2">
         <h3>Detail trial</h3>
         <dl>
           <div><dt>Paket</dt><dd>Creator</dd></div>
@@ -1159,7 +1252,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
           <div><dt>Kuota trial</dt><dd>Satu kali per orang</dd></div>
         </dl>
       </div>
-      <div class="t t-cream days7 anim" style="--c:1/13;--rw:5/6;--i:2" aria-label="Alur trial 7 hari">
+      <div class="t t-cream days7 anim" style="--c:7/13;--rw:4/5;--i:3" aria-label="Alur trial 7 hari">
         <div class="trk7" aria-hidden="true"><b></b><i style="left:0;--n:0"></i><i style="left:calc(33.333% + 5.33px);--n:1"></i><i style="left:calc(66.667% + 10.67px);--n:2"></i></div>
         <ol class="d3">
           <li><b>Hari 1</b><span>Mulai trial, bayar Rp0</span></li>
@@ -1167,15 +1260,13 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
           <li><b>Hari 7</b><span>Lanjut Creator bulanan, atau batalkan sebelumnya</span></li>
         </ol>
       </div>
+      <div class="t t-ink proof anim" style="--c:7/13;--rw:5/7;--i:4">
+        <b class="big">1.500+</b>
+        <p>alumni Seefluencer, komunitas yang dibangun tim di balik Skala+.</p>
+      </div>
     </div>
-  </div>
-</section>
-
-<!-- 9. Harga -->
-<section class="sec" id="harga">
-  <div class="wrap">
-    <div class="head">
-      <h2>Pilih sesuai jumlah brand dan timmu.</h2>
+    <div class="head plans-head">
+      <h3 class="h2">Pilih sesuai jumlah brand dan timmu.</h3>
       <div class="billing" role="group" aria-label="Periode pembayaran"><button type="button" data-bill="monthly" aria-pressed="false">Bulanan</button><button type="button" data-bill="yearly" aria-pressed="true">Tahunan <span class="save">Hemat hingga 20%</span></button></div>
     </div>
     <div class="bento plans">
@@ -1227,6 +1318,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
         <div class="logos-row" aria-label="Platform yang didukung"><span class="dot"><i class="pl lg-instagram"></i><span class="vh">Instagram</span></span><span class="dot"><i class="pl lg-tiktok"></i><span class="vh">TikTok</span></span><span class="dot"><i class="pl lg-youtube"></i><span class="vh">YouTube</span></span><span class="dot"><i class="pl lg-facebook"></i><span class="vh">Facebook</span></span><span class="dot"><i class="pl lg-threads"></i><span class="vh">Threads</span></span></div>
       </div>
     </div>
+    <p class="upsell"><span class="bi" aria-hidden="true"><svg class="i"><use href="#i-layers"/></svg></span>Butuh brand atau anggota tim tambahan? Bisa ditambah di paket Business dan Agency.</p>
     <p class="fnote">Ukuran file maksimal di semua paket: 1 GB per posting, 5 GB di library.</p>
     <p class="fnote">Team pool menghitung orang unik selain Owner di semua brand, termasuk undangan yang belum diterima.</p>
     <p class="fnote">Harga belum termasuk PPN 11%. Trial gratis 7 hari dimulai di paket Creator dan berlanjut sebagai langganan Creator bulanan sampai kamu batalkan. Kamu bisa upgrade kapan saja. Perkiraan jam hemat memakai contoh hitungan di atas.</p>
@@ -1297,13 +1389,17 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
   </div>
 </section>
 
-<!-- 12. Penutup -->
+<!-- 12. Hitung mundur dan ajakan terakhir -->
 <section class="sec" id="mulai">
   <div class="wrap">
     <div class="t t-or close grain anim loop" style="--i:0">
       <div class="close-copy">
         <h2>Ambil kembali jam kerjamu, mulai hari ini.</h2>
         <p>Coba Creator gratis 7 hari. Tambahkan kartu untuk mulai, lalu batalkan kapan saja sebelum hari ke-7 kalau tidak mau lanjut, tanpa biaya.</p>
+        <div class="countdown" hidden>
+          <p class="cd-label">Promo berakhir dalam</p>
+          <div class="cd"><span><b data-cd="d" data-no-i18n>00</b><small>Hari</small></span><span><b data-cd="h" data-no-i18n>00</b><small>Jam</small></span><span><b data-cd="m" data-no-i18n>00</b><small>Menit</small></span><span><b data-cd="s" data-no-i18n>00</b><small>Detik</small></span></div>
+        </div>
         <a class="btn btn-w" href="https://skalapl.us/login" data-link="trial"><i><svg><use href="#i-arrow"/></svg></i>Coba gratis 7 hari</a>
       </div>
       <div class="orbit" aria-hidden="true">
@@ -1407,6 +1503,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
  "Kam 1712.00": "<i class=\"d\">Thu 17<\/i>12:00",
  "Jum 1808.00": "<i class=\"d\">Fri 18<\/i>08:00",
  "✓ Terjadwal": "✓ Scheduled",
+ "Lihat langsung cara kerjanya.": "See it in action.",
  "Putar video: cara kerja Skala+": "Play video: how Skala+ works",
  "Cara kerja Skala+": "How Skala+ works",
  "Tonton di YouTube": "Watch on YouTube",
@@ -1463,7 +1560,6 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
  "platform terhubung": "platforms connected",
  "Potongan tampilan di kartu-kartu ini disederhanakan dari dasbor Skala+.": "The interface snippets on these cards are simplified from the Skala+ dashboard.",
  "Coba gratis 7 hari": "Try free for 7 days",
- "Mulai di paket Creator, bisa upgrade kapan saja.": "Start on the Creator plan and upgrade anytime.",
  "Terbit di 5 platform": "Live on 5 platforms",
  "Sen 19.00": "Mon 19:00",
  "Rab 19.00": "Wed 19:00",
@@ -1581,8 +1677,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
  "Masih ragu pilih paket? Tanya tim Skala+ via WhatsApp": "Not sure which plan to pick? Ask the Skala+ team on WhatsApp",
  "Coba Skala+ 7 hari, bayar Rp0 hari ini.": "Try Skala+ for 7 days, pay Rp0 today.",
  "Semua fitur paket Creator selama 7 hari": "Every Creator plan feature for 7 days",
+ "Kalender, publish sekali klik, dan analitik di satu dasbor": "Calendar, one-click publishing, and analytics in one dashboard",
+ "5 platform dalam 1 brand: Instagram, TikTok, YouTube, Facebook, Threads": "5 platforms in 1 brand: Instagram, TikTok, YouTube, Facebook, Threads",
  "Batalkan sebelum hari ke-7, tanpa biaya": "Cancel before day 7 at no cost",
  "Data tetap tersimpan walau kamu batal": "Your data stays saved even if you cancel",
+ "Upgrade ke Business atau Agency kapan saja": "Upgrade to Business or Agency anytime",
  "Detail trial": "Trial details",
  "Paket": "Plan",
  "Bayar hari ini": "Pay today",
@@ -1595,6 +1694,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
  "Kuota trial": "Trial limit",
  "Satu kali per orang": "Once per person",
  "Bayar Rp0 hari ini. Batalkan sebelum hari ke-7 tanpa biaya.": "Pay Rp0 today. Cancel before day 7 at no cost.",
+ "Satu upload, tayang di semua platformmu.": "One upload, live on all your platforms.",
  "Hemat sekitar 19 jam per brand tiap bulan.": "Save about 19 hours per brand every month.",
  "Pakai alur kerja yang sama dengan Samuel.": "Use the same workflow as Samuel.",
  "Dibuat oleh tim di balik komunitas Seefluencer.": "Built by the team behind the Seefluencer community.",
@@ -1611,7 +1711,6 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
  "Penghapusan data": "Data deletion",
  "Chat WhatsApp": "Chat on WhatsApp",
  "Posting ke semua akun media sosialmu cukup dengan 1 klik.": "Post to all your social media accounts with just 1 click.",
- "5 platform, 1 dasbor": "5 platforms, 1 dashboard",
  "Masalahnya ada di alur kerja yang tercecer, dan alur kerja bisa diganti.": "The problem is a scattered workflow, and a workflow can be replaced.",
  "±10 mnt": "~10 min",
  "±190 jam": "~190 hours",
@@ -1626,6 +1725,17 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
  "Membangun dan memakai Skala+": "Building and using Skala+",
  "Kelola semua platform dari satu tempat, mulai sekitar Rp10 ribu per hari.": "Manage every platform from one place, from about Rp10K a day.",
  "Paket Creator Rp299.999 per bulan, ditagih tahunan, belum termasuk PPN 11%.": "Creator plan at Rp299,999 per month, billed annually, excluding 11% VAT.",
+ "Alat yang Samuel pakai untuk kontennya sendiri, sekarang bisa kamu pakai juga.": "The tool Samuel uses for his own content, now yours to use too.",
+ "Kamu tidak perlu tim besar dulu.": "You don't need a big team first.",
+ "Selama alurnya masih manual, ±19 jam per brand terus hilang tiap bulan.": "As long as your workflow stays manual, ~19 hours per brand slip away every month.",
+ "Yang kamu dapat": "What you get",
+ "alumni Seefluencer, komunitas yang dibangun tim di balik Skala+.": "Seefluencer alumni, the community built by the team behind Skala+.",
+ "Butuh brand atau anggota tim tambahan? Bisa ditambah di paket Business dan Agency.": "Need extra brands or team members? Add them on Business and Agency.",
+ "Promo berakhir dalam": "Promo ends in",
+ "Hari": "Days",
+ "Jam": "Hours",
+ "Menit": "Minutes",
+ "Detik": "Seconds",
  "Tiap brand bisa menyambungkan 5 platform.": "Each brand can connect 5 platforms.",
  "Posting dari ChatGPT dan Claude dengan Skala+ MCP.": "Post from ChatGPT and Claude with Skala+ MCP.",
  "Buat, jadwalkan, dan kelola konten langsung dari percakapan AI-mu.": "Create, schedule, and manage content right from your AI chat.",
@@ -1645,6 +1755,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
     youtube: '', instagram: '', linkedin: '', tiktok: '',
     help: '', privacy: '', terms: '', deletion: ''
   };
+  // Tanggal akhir promo untuk hitung mundur di bagian terakhir, contoh: '2026-12-31T23:59:00+07:00'.
+  // Dikosongkan = hitung mundur tidak tampil. Setelah tanggalnya lewat, hitung mundur hilang sendiri.
+  const PROMO_END = '';
   document.querySelectorAll('[data-link]').forEach(a => {
     const key = a.dataset.link, val = LINKS[key];
     if (!val) return;
@@ -1759,6 +1872,24 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
     const upd = () => { raf = 0; dash.style.setProperty('--t', Math.min(1, Math.max(0, scrollY / (innerHeight * 0.7))).toFixed(3)); };
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
     upd();
+  }
+
+  // Hitung mundur promo (hanya tampil kalau PROMO_END diisi dan belum lewat).
+  const cdBox = document.querySelector('.countdown');
+  const promoEnd = PROMO_END ? new Date(PROMO_END).getTime() : NaN;
+  if (cdBox && promoEnd > Date.now()) {
+    const two = n => String(n).padStart(2, '0');
+    const put = (k, v) => { cdBox.querySelector('[data-cd=' + k + ']').textContent = two(v); };
+    let timer = 0;
+    const tick = () => {
+      let left = Math.max(0, Math.floor((promoEnd - Date.now()) / 1000));
+      if (!left) { cdBox.hidden = true; clearInterval(timer); return; }
+      const d = Math.floor(left / 86400); left -= d * 86400;
+      const h = Math.floor(left / 3600); left -= h * 3600;
+      const m = Math.floor(left / 60);
+      put('d', d); put('h', h); put('m', m); put('s', left - m * 60);
+    };
+    cdBox.hidden = false; tick(); timer = setInterval(tick, 1000);
   }
 
   // Harga: tombol Bulanan/Tahunan mengganti harga di semua kartu.
